@@ -1,0 +1,87 @@
+Backend (node --test):
+# tests 6
+# pass 6
+# fail 0
+PASS 200 POST /auth/login - login admin
+PASS 200 POST /auth/login - login officer
+PASS 200 POST /auth/login - login citizen1
+PASS 200 POST /auth/login - login citizen2
+PASS 200 POST /auth/login - login citizen3
+PASS 401 POST /auth/login - wrong password
+PASS 201 POST /auth/register - register
+PASS 403 GET /officers - register cannot self-assign admin
+PASS 409 POST /auth/register - duplicate email
+PASS 201 POST /complaints - submit with photo
+PASS 400 POST /complaints - fake image refused
+PASS 400 POST /complaints - photo over 2 MB refused
+PASS 201 POST /complaints - submit JSON
+PASS 400 POST /complaints - bad location
+PASS 200 GET /complaints/:id/photo - owner gets photo
+PASS 403 GET /complaints/:id/photo - other citizen blocked from photo
+PASS 200 GET /complaints?search=jc-demo-1 - search by ID
+PASS 200 GET /complaints?search=demo-4 - filter search=demo-4
+PASS 200 GET /complaints?search=pipe - filter search=pipe
+PASS 200 GET /complaints?category=Road%20Damage&status=Submitted - filter category=Road%20Damage&status=Submitted
+PASS 200 GET /complaints?category=Drainage&status=Submitted&search=drain - filter category=Drainage&status=Submitted&search=drain
+PASS 200 GET /complaints?category=Drainage&status=Assigned - filter category=Drainage&status=Assigned
+PASS 200 GET /complaints?search=(.* - filter search=(.*
+PASS 200 GET /complaints?sort=severity - filter sort=severity
+PASS 200 GET /complaints?search=demo - filter search=demo
+PASS 200 POST /complaints/check-duplicates - duplicate preview
+PASS 200 GET /dashboard - dashboard citizen
+PASS 200 GET /officers - officer list
+PASS 200 GET /duplicates - suggestions
+PASS 403 GET /duplicates - citizen blocked
+PASS 200 POST /duplicates/reject - reject a match
+PASS 200 GET /duplicates - rejected pair hidden
+PASS 200 POST /incidents - group three
+PASS 403 GET /incidents/:id - unassigned officer blocked
+PASS 400 PATCH /incidents/:id/assign - bad officer id
+PASS 200 PATCH /incidents/:id/assign - assign + SLA
+PASS 200 GET /incidents - officer list of incidents
+PASS 200 GET /incidents?overdue=true - overdue filter
+PASS 200 GET /incidents?overdue=true - overdue after deadline
+PASS 200 GET /dashboard - dashboard officer
+PASS 400 PATCH /incidents/:id/priority - safety floor on override
+PASS 200 PATCH /incidents/:id/priority - priority override
+PASS 403 PATCH /incidents/:id/priority - officer cannot override
+PASS 200 GET /incidents/:id - officer views
+PASS 409 POST /incidents/:id/notes - note before start refused
+PASS 200 PATCH /incidents/:id/status - start work
+PASS 200 POST /incidents/:id/notes - progress note
+PASS 409 POST /incidents/:id/verify - verify too early
+PASS 200 POST /incidents/:id/resolution - evidence upload
+PASS 200 GET /incidents/:id/evidence - evidence photo
+PASS 403 POST /incidents/:id/verify - unlinked citizen cannot verify
+PASS 403 POST /incidents/:id/verify - officer cannot verify
+PASS 200 POST /incidents/:id/verify - first confirm
+PASS 409 POST /incidents/:id/verify - second vote refused
+PASS 409 POST /incidents/:id/review - review before 72h refused
+PASS 200 POST /incidents/:id/verify - reject
+PASS 200 POST /incidents/:id/review - admin reopens
+PASS 200 POST /incidents/:id/resolution - new evidence
+PASS 200 POST /incidents/:id/verify - confirm 1/3
+PASS 200 POST /incidents/:id/verify - confirm 2/3
+PASS 200 POST /incidents/:id/verify - confirm 3/3
+PASS 200 GET /complaints/:id/timeline - timeline
+PASS 403 GET /complaints/:id/timeline - other citizen blocked from timeline
+PASS 200 GET /incidents/:id - citizen incident view
+PASS 409 POST /incidents - closed incident refuses links
+PASS 200 GET /map - map data
+PASS 401 GET /map - no token
+
+Browser demo (e2e/demo.py):
+PASS 3 citizens register and submit with photo; fallback source shown
+PASS search, combined filters, refresh keeps login
+PASS admin groups 3 reports into INC-D44ED9CB
+PASS priority shown, assigned with SLA
+PASS priority override
+PASS SLA page
+PASS map markers and popup (tiles not checked)
+PASS officer progress
+PASS evidence seen, citizen rejects
+PASS admin reopens
+PASS all 3 confirm, Verified Resolved
+PASS timeline visible
+PASS citizen blocked from admin page
+PASS no page errors

@@ -1,0 +1,13 @@
+import mongoose from 'mongoose';
+const { Schema, model } = mongoose;
+const ref = r => ({ type: Schema.Types.ObjectId, ref: r });
+const loc = { lat: Number, lng: Number };
+const event = new Schema({ status: String, note: String, role: String, at: { type: Date, default: Date.now } }, { _id: false });
+const T = { timestamps: true };
+export const User = model('User', new Schema({ name: String, email: { type: String, unique: true }, passwordHash: String, role: { type: String, default: 'citizen', enum: ['citizen','admin','officer'] } }, T));
+export const Complaint = model('Complaint', new Schema({ complaintId: { type: String, unique: true }, citizenId: { ...ref('User'), index: true }, title: String, description: String, category: String, severity: Number, safety: Boolean, aiReason: String, aiSource: String, suggestedDepartment: String, location: loc, photo: String, demo: Boolean, incidentId: { ...ref('Incident'), index: true }, status: { type: String, default: 'Submitted' }, history: [event] }, T));
+export const Incident = model('Incident', new Schema({ incidentId: { type: String, unique: true }, linkedComplaints: [ref('Complaint')], category: String, location: loc, assignedDepartment: String, assignedOfficer: { ...ref('User'), index: true }, slaDeadline: Date, priority: Object, override: { score: Number, reason: String }, status: { type: String, default: 'Open' }, verificationStatus: { type: String, default: 'Not Requested' }, round: { type: Number, default: 0 }, evidence: { note: String, photo: String, at: Date }, history: [event] }, T));
+const v = new Schema({ incidentId: ref('Incident'), citizenId: ref('User'), round: Number, decision: { type: String, enum: ['confirm','reject'] }, comment: String }, T);
+v.index({ incidentId: 1, citizenId: 1, round: 1 }, { unique: true });
+export const Verification = model('Verification', v);
+export const Rejection = model('Rejection', new Schema({ pair: { type: String, unique: true } }));
