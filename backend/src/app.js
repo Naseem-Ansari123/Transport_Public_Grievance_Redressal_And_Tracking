@@ -62,7 +62,21 @@ async function mine(req) {
 
 const sims = new Map(); // cached Gemini scores per pair
 export const app = express();
-app.use(cors({ origin: process.env.CLIENT_URL || 'http://localhost:5173' }), express.json({ limit: '50kb' }));
+const allowedOrigins = [
+  'http://localhost:5173',
+  'https://janconnect-eight.vercel.app'
+];
+
+app.use(cors({
+  origin: (origin, callback) => {
+    if (!origin || allowedOrigins.includes(origin)) {
+      return callback(null, true);
+    }
+    callback(new Error('Not allowed by CORS'));
+  }
+}));
+
+app.use(express.json({ limit: '50kb' }));
 
 app.post('/api/auth/register', wrap(async (req, res) => {
   const { name, email, password } = req.body;
