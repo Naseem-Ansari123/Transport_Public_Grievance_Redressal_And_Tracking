@@ -1,6 +1,6 @@
 import { useEffect, useState, useCallback } from 'react'; import axios from 'axios';
 export const user = () => JSON.parse(sessionStorage.getItem('jc') || 'null');
-export const api = axios.create({ baseURL: '/api' });
+export const api = axios.create({ baseURL: import.meta.env.VITE_API_URL || '/api' });
 api.interceptors.request.use(c => { const u = user(); if (u) c.headers.Authorization = `Bearer ${u.token}`; return c; });
 api.interceptors.response.use(r => r, e => { if (e.response?.status === 401 && user()) { sessionStorage.clear(); location.assign('/login'); } return Promise.reject(e); });
 export const msg = e => e.response?.data?.error || 'Cannot reach the server';
