@@ -1,79 +1,289 @@
-# JanConnect
-Needs Node 20+ and MongoDB (Atlas or local).
+# 🔴 JanConnect — Smart Civic Issue Management Platform
 
-    cd backend && npm install && cp .env.example .env    # fill in values
-    npm run seed -- --reset && npm start                 # terminal 1
-    cd frontend && npm install && npm run dev            # terminal 2, open http://localhost:5173
+<p align="center">
 
-`--reset` DELETES all complaints, incidents and votes before seeding.
+  **One Issue. One Incident. One Verified Resolution.**
 
-## Demo accounts
-Password = your SEED_PASSWORD (for the demo you can use JanDemo@123).
-admin@demo.test, officer@demo.test (Demo officer), officer2@demo.test, citizen1@demo.test, citizen2@demo.test, citizen3@demo.test
+  A smart civic grievance management platform that connects citizens, administrators, and field officers to report, manage, track, and verify public infrastructure issues.
 
-## Judge demo
-1. Admin > Duplicates: tick the pairs for JC-DEMO-1, 2, 3 and group them (or register 3 citizens and submit nearby potholes).
-2. Admin > Incidents: show the score, assign Demo officer, set hours. Show SLA and Map.
-3. Officer: Mark In Progress, add a note, upload an after photo.
-4. citizen1 > Verify fixes: reject. Admin: reopen. Officer: upload again.
-5. citizen1, 2, 3 confirm (use separate browser profiles or log out between). Show the timeline.
+</p>
 
-Wi-Fi is needed for map tiles.
+---
 
-## .env
-| Name | Value |
+## 🌐 About The Project
+
+JanConnect is a civic issue management platform designed to make public grievance handling more transparent, organized, and accountable.
+
+Citizens can report local problems such as potholes, garbage accumulation, water leakage, damaged streetlights, and drainage issues.
+
+The platform identifies potentially similar complaints, helps administrators group them into a single incident, assigns field officers, tracks resolution deadlines, and allows citizens to verify whether the issue has actually been fixed.
+
+## ✨ Key Features
+
+### 👤 Citizen Portal
+- Register and securely log in.
+- Submit civic complaints with descriptions, photos, and geographical locations.
+- Get AI-assisted complaint classification and severity estimation.
+- Check for potentially duplicate complaints before submission.
+- Track complaint status and progress.
+- View complaint timelines.
+- Verify completed work or reject unsatisfactory resolutions.
+
+### 🛡️ Admin Dashboard
+- Monitor complaints through a centralized dashboard.
+- Review and group duplicate complaints into incidents.
+- View AI-assisted priority scores.
+- Assign incidents to field officers.
+- Set Service Level Agreement (SLA) deadlines.
+- Monitor overdue incidents.
+- Manually adjust incident priority with a reason.
+- View incident locations on an interactive map.
+- Reopen or close incidents after community review.
+
+### 👷 Officer Portal
+- View assigned incidents.
+- Track SLA deadlines.
+- Update incident progress.
+- Add progress notes.
+- Upload resolution evidence and after-photos.
+- Submit completed work for citizen verification.
+
+## 🚀 How It Works
+
+```mermaid
+flowchart TD
+    A[Citizen Reports Issue] --> B[AI Classification]
+    B --> C[Duplicate Detection]
+    C --> D[Admin Reviews Similar Reports]
+    D --> E[Group Into One Incident]
+    E --> F[Priority Score and SLA]
+    F --> G[Assign Field Officer]
+    G --> H[Officer Resolves Issue]
+    H --> I[Upload Resolution Evidence]
+    I --> J[Citizen Verification]
+    J --> K{All Citizens Confirm?}
+    K -->|Yes| L[Verified Resolved]
+    K -->|No / Rejected| M[Admin Review]
+    M --> G
+```
+
+## 🧠 Smart Features
+
+| Feature | Description |
 |---|---|
-| MONGODB_URI | Atlas: create free cluster, add database user and your IP, Connect > Drivers; add /janconnect before ? |
-| JWT_SECRET | long random string |
-| GEMINI_API_KEY, GEMINI_MODEL | optional, from Google AI Studio; otherwise keyword rules |
-| SEED_PASSWORD | 8+ characters, shared by demo accounts admin@, officer@, citizen1-3@demo.test |
-| PORT, CLIENT_URL, UPLOAD_DIR | defaults: 5000, http://localhost:5173, uploads |
-| TEST_MONGODB_URI | tests only |
+| AI Classification | Gemini-assisted civic complaint classification |
+| Duplicate Detection | Identifies similar complaints using location and text similarity |
+| Priority Scoring | Calculates priority using severity, affected citizens, waiting time, and recurrence |
+| SLA Monitoring | Tracks deadlines and overdue incidents |
+| Community Verification | Requires linked citizens to confirm the resolution |
+| Interactive Map | Displays incident locations using Leaflet |
 
-Seeding resets the demo accounts' passwords. Demo complaints are labelled [DEMO] with sample coordinates.
+**Fallback support:** If Gemini is unavailable or not configured, the application uses keyword-based classification rules.
 
-## API (prefix /api, Authorization: Bearer <token>)
-| Method, path | Role | Body |
+## 🛠️ Tech Stack
+
+| Category | Technologies |
+|---|---|
+| Frontend | React.js, Vite |
+| Styling | Tailwind CSS |
+| Backend | Node.js, Express.js |
+| Database | MongoDB, Mongoose |
+| Authentication | JWT, bcrypt |
+| AI Integration | Google Gemini API |
+| Maps | Leaflet |
+| HTTP Client | Axios |
+| Testing | Node.js Test Runner, Playwright |
+
+## 📸 Screenshots
+
+Add your actual project screenshots here.
+
+| Citizen Portal | Admin Dashboard |
+|---|---|
+| <!-- Add citizen screenshot --> | <!-- Add admin screenshot --> |
+
+| Officer Portal | Incident Map |
+|---|---|
+| <!-- Add officer screenshot --> | <!-- Add map screenshot --> |
+
+## ⚙️ Installation & Setup
+
+### Prerequisites
+
+- Node.js 20+
+- MongoDB (local or MongoDB Atlas)
+- npm
+- Google Gemini API key (optional)
+
+### 1. Clone the Repository
+
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+cd JanConnect
+```
+
+### 2. Setup Backend
+
+```bash
+cd backend
+npm install
+```
+
+Create a `.env` file inside the backend folder.
+
+```env
+PORT=5000
+MONGODB_URI=your_mongodb_connection_string
+JWT_SECRET=your_long_random_secret
+
+GEMINI_API_KEY=your_gemini_api_key
+GEMINI_MODEL=your_supported_gemini_model
+
+CLIENT_URL=http://localhost:5173
+UPLOAD_DIR=uploads
+
+SEED_PASSWORD=your_demo_password
+TEST_MONGODB_URI=your_test_database_url
+```
+
+### 3. Seed Demo Data (Optional)
+
+```bash
+npm run seed -- --reset
+```
+
+**Warning:** The `--reset` option deletes existing complaints, incidents, and votes before creating demo data.
+
+### 4. Start Backend
+
+```bash
+npm start
+```
+
+Backend runs on:
+
+`http://localhost:5000`
+
+### 5. Setup Frontend
+
+Open another terminal:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Frontend runs on:
+
+`http://localhost:5173`
+
+## 🔐 Demo Accounts
+
+The project provides seeded demo accounts for testing different user roles.
+
+| Role | Email |
+|---|---|
+| Admin | admin@demo.test |
+| Officer 1 | officer@demo.test |
+| Officer 2 | officer2@demo.test |
+| Citizen 1 | citizen1@demo.test |
+| Citizen 2 | citizen2@demo.test |
+| Citizen 3 | citizen3@demo.test |
+
+**Password:** The value configured in `SEED_PASSWORD`.
+
+## 🔌 API Overview
+
+All backend endpoints use the `/api` prefix.
+
+| Module | Endpoint | Method |
 |---|---|---|
-| POST /auth/register | public | name, email, password |
-| POST /auth/login | public | email, password |
-| GET /officers | admin | |
-| POST /complaints | citizen | title, description, location{lat,lng}; or multipart with lat, lng, photo |
-| GET /complaints?search=ID | citizen (own), admin | |
-| GET /complaints/:id/timeline, /photo | owner, admin | |
-| GET /duplicates | admin | |
-| POST /duplicates/reject | admin | complaintIds (2) |
-| POST /incidents | admin | complaintIds |
-| GET /incidents?overdue=true | admin, officer (assigned) | |
-| GET /incidents/:id, /evidence | admin, assigned officer, linked citizen | |
-| PATCH /incidents/:id/assign | admin | officerId, slaHours, category? |
-| PATCH /incidents/:id/status | assigned officer | status "In Progress", note |
-| POST /incidents/:id/notes | assigned officer | note |
-| POST /incidents/:id/resolution | assigned officer | multipart note, photo (JPG/PNG, 2 MB) |
-| POST /incidents/:id/verify | linked citizen | decision confirm/reject, comment? |
-| POST /incidents/:id/review | admin | action reopen/close, note |
-| GET /map | admin | points for Leaflet |
+| Authentication | `/auth/register` | POST |
+| Authentication | `/auth/login` | POST |
+| Complaints | `/complaints` | GET / POST |
+| Duplicate Detection | `/complaints/check-duplicates` | POST |
+| Dashboard | `/dashboard` | GET |
+| Admin | `/duplicates` | GET |
+| Admin | `/incidents` | POST / GET |
+| Incident Assignment | `/incidents/:id/assign` | PATCH |
+| Incident Status | `/incidents/:id/status` | PATCH |
+| Resolution Evidence | `/incidents/:id/resolution` | POST |
+| Citizen Verification | `/incidents/:id/verify` | POST |
+| Incident Map | `/map` | GET |
 
-## Rules
-Open > Assigned > In Progress > Pending Verification > Verified Resolved.
-All linked citizens must confirm. One rejection sends it to Admin Review. One vote per citizen per evidence submission.
-After 72 hours without full verification admin may reopen or close; closing is marked Not Community Verified.
-SLA is computed when read: overdue and escalated flags, no automatic notifications.
+Protected endpoints require JWT authentication:
 
-## Tests
-`npm test` in backend (set TEST_MONGODB_URI). Browser demo: e2e/demo.py (Python Playwright; seed with --reset first, run both servers).
+`Authorization: Bearer YOUR_TOKEN`
 
-## Limitations
-Not tested: real Gemini calls (mocked only), Atlas, map tiles, real device GPS, 72-hour review success path, concurrent votes.
-Not built: email (SMTP variables are unused), manual priority override, rate limiting.
-Gemini duplicate scores are cached in memory until restart. Complaint text is sent to Google when Gemini is enabled.
+## 🧪 Testing
 
-## Logins by role
-Citizen /login, Admin /admin/login, Officer /officer/login.
+Run backend tests:
 
-## Added endpoints
-GET /api/complaints?search=&status=&category=&sort=oldest|severity
-POST /api/complaints/check-duplicates (citizen): title, description, lat, lng, category?
-GET /api/dashboard (all roles)
-PATCH /api/incidents/:id/priority (admin): score, reason
-Officers mark work resolved by submitting evidence, which starts citizen verification.
+```bash
+cd backend
+npm test
+```
+
+The project includes backend API tests and browser-based end-to-end test coverage.
+
+**Current test results:** 6 Node.js test cases passed, with additional API and browser workflow checks recorded in `TEST_RESULTS.txt`.
+
+## 🔒 Security
+
+- Password hashing using bcrypt.
+- JWT-based authentication.
+- Role-based access control.
+- Environment variables for sensitive credentials.
+- Image upload validation (JPG/PNG, maximum 2 MB).
+- Restricted access to complaint photos and incident evidence.
+- Never commit `.env` files or API credentials to GitHub.
+
+## ⚠️ Deployment Notes
+
+The frontend and backend require separate deployment configuration.
+
+- **Frontend:** Can be deployed on Vercel.
+- **Backend:** Deploy the Express application on a Node.js hosting platform or adapt it for Vercel Functions.
+- **Database:** Use MongoDB Atlas or another accessible MongoDB deployment.
+- **Environment Variables:** Configure backend secrets on the backend hosting platform.
+
+Before deployment, configure the frontend API URL to point to your deployed backend. The current Vite proxy is for local development only.
+
+Uploaded photos currently use local filesystem storage. For production hosting with ephemeral filesystems, use persistent object storage.
+
+## 🔮 Future Enhancements
+
+- Real-time complaint status notifications.
+- Email and SMS notifications.
+- Advanced AI-based duplicate detection.
+- Analytics and civic issue heatmaps.
+- Mobile application integration.
+- Integration with government grievance platforms.
+
+## 📌 Project Status
+
+**Developed as a civic technology prototype.**
+
+The platform demonstrates a complete complaint-to-community-verification workflow using citizen, admin, and officer roles.
+
+---
+
+## 👨‍💻 Author
+
+**Naseem Ansari**
+
+Computer Science Undergraduate | Full Stack Developer
+
+- GitHub: [Naseem-Ansari123](https://github.com/Naseem-Ansari123)
+- LinkedIn: [Connect with me](https://www.linkedin.com/in/naseem-ansari-524964324/)
+
+---
+
+<p align="center">
+
+  **Built with ❤️ to make civic grievance management smarter, transparent, and accountable.**
+
+  ⭐ If you find this project interesting, consider giving it a star!
+
+</p>
