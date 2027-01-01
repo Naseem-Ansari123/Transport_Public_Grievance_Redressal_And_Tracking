@@ -271,14 +271,11 @@ The platform demonstrates a complete complaint-to-community-verification workflo
 
 ## 👨‍💻 Author
 
-**Naseem Ansari**
+**Hanzala Khan**
 
-Computer Science Undergraduate | Full Stack Developer
 
-- GitHub: [Naseem-Ansari123](https://github.com/Naseem-Ansari123)
-- LinkedIn: [Connect with me](https://www.linkedin.com/in/naseem-ansari-524964324/)
 
----
+--
 
 <p align="center">
 
